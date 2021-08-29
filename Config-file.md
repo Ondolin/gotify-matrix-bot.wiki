@@ -9,8 +9,8 @@ gotify:
   pollTime: "*/10 * * * * *"
 matrix:
   homeserverURL: "https://matrix.myurl.com"
+  matrixDomain: "matrix.myurl.com"
   username: "bot"
-  password: "mySecretPassword123"
   token: "A matrix API token for the given username"
   roomID: " !jThZPNLCkwnhJzBtOY:matrix.myurl.com"
   encrypted: true
@@ -43,13 +43,16 @@ Run every 10 seconds "*/10 * * * * *"
 
 Put the URL to your homeserver here. (The bot account must be a member of this server)
 
+## matrix.matrixDomain
+
+This parameter is for those users who have a different "matrix domain" (@username:matrixDomain) than their homeserver domain.
+
+*HINT:* Just paste the domain here, without any protocol before it (no https://)  
+*HINT:* If your homeserver and your matrix domain are the same, you can (if you wish) delete this parameter from your config. It is not necessary
+
 ## matrix.username
 
 Put the username of an already existing matrix account here. The gotify matrix bot will **not** create a new user for you.
-
-## matrix.password
-
-This is the password for the matrix account with the given username and the homeserver.
 
 ## matrix.token
 
@@ -60,10 +63,6 @@ curl -XPOST -d '{"type":"m.login.password", "user":"bot", "password":"mySecretPa
 ```
 
 If your login credentials are correct you will get a JSON response. Your access token can be found under the `access_token` attribute.
-
-## Why token and password?
-
-Currently, you need password authentication for sending encrypted messages and token authentication for sending unencrypted ones. This will change in the near future. If you want to make sure it will always work, fill in both fields.
 
 ## matrix.roomID
 
