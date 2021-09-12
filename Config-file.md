@@ -4,7 +4,7 @@ Here you can see how the `config.yaml` files should look like:
 
 ```yaml
 gotify:
-  URL: "https://gotify.myurl.com"
+  url: "https://gotify.myurl.com"
   apiToken: "A gotify client API token"
   pollTime: "*/10 * * * * *"
 matrix:
@@ -21,7 +21,7 @@ debug: false
 
 All values within the config (except booleans) should be strings (surrounded by quotation marks). For booleans just write `true` or `false`
 
-## gotify.URL
+## gotify.url
 
 This URL should point to your gotify server.
 
