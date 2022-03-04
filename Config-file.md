@@ -6,7 +6,7 @@ Here you can see how the `config.yaml` files should look like:
 gotify:
   url: "https://gotify.myurl.com"
   apiToken: "A gotify client API token"
-  pollTime: "*/10 * * * * *"
+  (pollTime: "*/10 * * * * *" deprecated since version 2.0.0)
 matrix:
   homeserverURL: "https://matrix.myurl.com"
   matrixDomain: "matrix.myurl.com"
@@ -23,7 +23,7 @@ All values within the config (except booleans) should be strings (surrounded by 
 
 ## gotify.url
 
-This URL should point to your gotify server.
+This URL should point to your gotify server. This should be without a scheme (without https etc.)
 
 ## gotify.apiToken
 
@@ -31,13 +31,8 @@ Generate an API token in the web interface of gotify. Make sure it is a client t
 
 ## gotify.pollTime
 
-Take a look at how cron jobs works [here](https://en.wikipedia.org/wiki/Cron).
+**This option is no longer needed since we use WebSockets instead of polling since version 2.0.0
 
-### Examples
-
-Run once a minute: "0 * * * * *"
-
-Run every 10 seconds "*/10 * * * * *"
 
 ## matrix.homeserverURL
 
